@@ -7,7 +7,7 @@ It includes a web-based dashboard and an MCP server that allows AI assistants su
 ## Live Application
 
 - **Frontend:** https://freelance-flow-orcin.vercel.app
-- **Backend API:** https://freelanceflow-backend-bsf6.onrender.com
+- **Backend API:** https://freelanceflow-backend-api.onrender.com
 - **MCP Endpoint:** https://freelanceflow-mcp.onrender.com/mcp
 - **GitHub Repository:** https://github.com/PariJain05/FreelanceFlow
 

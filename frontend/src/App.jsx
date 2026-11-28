@@ -30,28 +30,28 @@ function App() {
   const [deadlines, setDeadlines] = useState([]);
 
   useEffect(() => {
-    fetch("https://freelanceflow-backend-bsf6.onrender.com/api/clients")
+    fetch("https://freelanceflow-backend-api.onrender.com/api/clients")
       .then((res) => res.json())
       .then(setClients);
 
-    fetch("https://freelanceflow-backend-bsf6.onrender.com/api/projects")
+    fetch("https://freelanceflow-backend-api.onrender.com/api/projects")
       .then((res) => res.json())
       .then(setProjects);
 
-    fetch("https://freelanceflow-backend-bsf6.onrender.com/api/tasks")
+    fetch("https://freelanceflow-backend-api.onrender.com/api/tasks")
       .then((res) => res.json())
       .then(setTasks);
 
-    fetch("https://freelanceflow-backend-bsf6.onrender.com/api/payments")
+    fetch("https://freelanceflow-backend-api.onrender.com/api/payments")
       .then((res) => res.json())
       .then(setPayments);
 
-    fetch("https://freelanceflow-backend-bsf6.onrender.com/api/dashboard")
+    fetch("https://freelanceflow-backend-api.onrender.com/api/dashboard")
       .then((res) => res.json())
       .then(setSummary);
 
     fetch(
-      "https://freelanceflow-backend-bsf6.onrender.com/api/upcoming-deadlines",
+      "https://freelanceflow-backend-api.onrender.com/api/upcoming-deadlines",
     )
       .then((res) => res.json())
       .then(setDeadlines);
@@ -61,7 +61,7 @@ function App() {
     e.preventDefault();
 
     const response = await fetch(
-      "https://freelanceflow-backend-bsf6.onrender.com/api/clients",
+      "https://freelanceflow-backend-api.onrender.com/api/clients",
       {
         method: "POST",
         headers: {
@@ -78,7 +78,7 @@ function App() {
 
     if (response.ok) {
       const updatedClients = await fetch(
-        "https://freelanceflow-backend-bsf6.onrender.com/api/clients",
+        "https://freelanceflow-backend-api.onrender.com/api/clients",
       );
       setClients(await updatedClients.json());
 
@@ -97,7 +97,7 @@ function App() {
     e.preventDefault();
 
     const response = await fetch(
-      "https://freelanceflow-backend-bsf6.onrender.com/api/projects",
+      "https://freelanceflow-backend-api.onrender.com/api/projects",
       {
         method: "POST",
         headers: {
@@ -115,7 +115,7 @@ function App() {
 
     if (response.ok) {
       const updatedProjects = await fetch(
-        "https://freelanceflow-backend-bsf6.onrender.com/api/projects",
+        "https://freelanceflow-backend-api.onrender.com/api/projects",
       );
       setProjects(await updatedProjects.json());
 
@@ -135,7 +135,7 @@ function App() {
     e.preventDefault();
 
     const response = await fetch(
-      "https://freelanceflow-backend-bsf6.onrender.com/api/tasks",
+      "https://freelanceflow-backend-api.onrender.com/api/tasks",
       {
         method: "POST",
         headers: {
@@ -152,7 +152,7 @@ function App() {
 
     if (response.ok) {
       const updatedTasks = await fetch(
-        "https://freelanceflow-backend-bsf6.onrender.com/api/tasks",
+        "https://freelanceflow-backend-api.onrender.com/api/tasks",
       );
       setTasks(await updatedTasks.json());
 
@@ -172,7 +172,7 @@ function App() {
     e.preventDefault();
 
     const response = await fetch(
-      "https://freelanceflow-backend-bsf6.onrender.com/api/payments",
+      "https://freelanceflow-backend-api.onrender.com/api/payments",
       {
         method: "POST",
         headers: {
@@ -188,7 +188,7 @@ function App() {
 
     if (response.ok) {
       const paymentsResponse = await fetch(
-        "https://freelanceflow-backend-bsf6.onrender.com/api/payments",
+        "https://freelanceflow-backend-api.onrender.com/api/payments",
       );
       setPayments(await paymentsResponse.json());
 
@@ -389,7 +389,7 @@ function App() {
                 value={project.status}
                 onChange={async (e) => {
                   await fetch(
-                    `https://freelanceflow-backend-bsf6.onrender.com/api/projects/${project.id}/status`,
+                    `https://freelanceflow-backend-api.onrender.com/api/projects/${project.id}/status`,
                     {
                       method: "PATCH",
                       headers: {
@@ -400,7 +400,7 @@ function App() {
                   );
 
                   const response = await fetch(
-                    "https://freelanceflow-backend-bsf6.onrender.com/api/projects",
+                    "https://freelanceflow-backend-api.onrender.com/api/projects",
                   );
                   setProjects(await response.json());
                 }}
@@ -474,7 +474,7 @@ function App() {
                 value={task.status}
                 onChange={async (e) => {
                   await fetch(
-                    `https://freelanceflow-backend-bsf6.onrender.com/api/tasks/${task.id}/status`,
+                    `https://freelanceflow-backend-api.onrender.com/api/tasks/${task.id}/status`,
                     {
                       method: "PATCH",
                       headers: {
@@ -485,7 +485,7 @@ function App() {
                   );
 
                   const response = await fetch(
-                    "https://freelanceflow-backend-bsf6.onrender.com/api/tasks",
+                    "https://freelanceflow-backend-api.onrender.com/api/tasks",
                   );
                   setTasks(await response.json());
                 }}
@@ -549,7 +549,7 @@ function App() {
                 value={payment.status}
                 onChange={async (e) => {
                   await fetch(
-                    `https://freelanceflow-backend-bsf6.onrender.com/api/payments/${payment.id}/status`,
+                    `https://freelanceflow-backend-api.onrender.com/api/payments/${payment.id}/status`,
                     {
                       method: "PATCH",
                       headers: {
@@ -560,11 +560,11 @@ function App() {
                   );
 
                   const response = await fetch(
-                    "https://freelanceflow-backend-bsf6.onrender.com/api/payments",
+                    "https://freelanceflow-backend-api.onrender.com/api/payments",
                   );
                   setPayments(await response.json());
                   const dashboardResponse = await fetch(
-                    "https://freelanceflow-backend-bsf6.onrender.com/api/dashboard",
+                    "https://freelanceflow-backend-api.onrender.com/api/dashboard",
                   );
                   setSummary(await dashboardResponse.json());
                 }}
