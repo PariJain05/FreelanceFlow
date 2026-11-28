@@ -1,78 +1,147 @@
-# FreelanceFlow
+# FreelanceFlow – Freelancer Project & Client Management Platform
 
-FreelanceFlow is a freelancer management application that helps freelancers manage clients, projects, tasks, payments, and upcoming deadlines.
+FreelanceFlow is a freelancer management platform that helps freelancers manage clients, projects, tasks, payments, and upcoming deadlines in one place.
 
-It also provides an MCP server that allows Claude Desktop to interact with the application through tools, without integrating an AI model into the application itself.
+It includes a web-based dashboard and an MCP server that allows AI assistants such as Claude to interact with the application and perform real operations using natural language.
 
-## Tech Stack
+## Live Application
 
-- **Frontend:** React, Vite
-- **Backend:** Python, Flask
-- **Database:** SQLite
-- **MCP:** Python MCP SDK
-- **API Communication:** REST API, HTTPX
+- **Frontend:** https://freelance-flow-orcin.vercel.app
+- **Backend API:** https://freelanceflow-backend-bsf6.onrender.com
+- **MCP Endpoint:** https://freelanceflow-mcp.onrender.com/mcp
+- **GitHub Repository:** https://github.com/PariJain05/FreelanceFlow
+
+No login is currently required to access the application.
 
 ## Features
 
-- Manage clients and their contact details
-- Create and track projects
-- Add and manage tasks
-- Track payments and payment status
-- View dashboard summaries
-- Monitor upcoming deadlines
-- Update project, task, and payment statuses
-- Manage application data through Claude using MCP tools
+- Client management – Create and view client records.
+- Project management – Create projects and update project statuses.
+- Task management – Create tasks, assign priorities, and update task statuses.
+- Payment management – Track payments and their statuses.
+- Dashboard – View an overview of clients, projects, tasks, and payments.
+- Upcoming deadlines – Retrieve tasks and projects with approaching deadlines.
+- Claude integration – Manage application data through natural-language instructions using MCP.
 
-## Project Structure
+## Technology Stack
 
-```text
-FreelanceFlow/
-├── backend/
-│   ├── app.py
-│   ├── database.py
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── ...
-├── mcp_server/
-│   ├── server.py
-│   └── requirements.txt
-├── .gitignore
-└── README.md
+| Component               | Technology                   |
+| ----------------------- | ---------------------------- |
+| Frontend                | React, Vite, JavaScript      |
+| Backend                 | Python, Flask                |
+| Database                | Neon PostgreSQL              |
+| Database Driver         | Psycopg                      |
+| AI Integration          | Model Context Protocol (MCP) |
+| MCP Framework           | Python MCP SDK               |
+| Version Control         | Git, GitHub                  |
+| Frontend Hosting        | Vercel                       |
+| Backend and MCP Hosting | Render                       |
+
+## Architecture
+
+The application follows a three-layer architecture:
+
+1. **Frontend:** React application hosted on Vercel.
+2. **Backend:** Flask REST API hosted on Render. It handles business logic and database operations.
+3. **Database:** Neon PostgreSQL stores clients, projects, tasks, and payments.
+
+The MCP server is separately hosted on Render. Claude connects to the MCP server, which calls the Flask API to perform operations on the database.
+
+Claude acts as the external AI assistant. No AI model or AI API key is embedded in the application.
+
+## MCP Tools
+
+FreelanceFlow exposes 13 MCP tools:
+
+| Category       | Tools                                                      |
+| -------------- | ---------------------------------------------------------- |
+| Clients        | `list_clients`, `create_client`                            |
+| Projects       | `list_projects`, `create_project`                          |
+| Tasks          | `list_tasks`, `create_task`, `update_task_status`          |
+| Payments       | `list_payments`, `create_payment`, `update_payment_status` |
+| Project Status | `update_project_status`                                    |
+| Dashboard      | `get_dashboard_summary`                                    |
+| Deadlines      | `get_upcoming_deadlines`                                   |
+
+These tools allow Claude to retrieve and modify real application data.
+
+## Connecting Claude Desktop
+
+Add the following MCP server configuration to your Claude Desktop configuration file:
+
+```json
+{
+  "mcpServers": {
+    "freelanceflow": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://freelanceflow-mcp.onrender.com/mcp"]
+    }
+  }
+}
 ```
 
-## Running the Application Locally
+Save the configuration and restart Claude Desktop.
 
-### 1. Backend
+You can then ask Claude to:
+
+- List all clients.
+- Create a new project.
+- Create a task for an existing project.
+- Update a task status.
+- Update a payment status.
+- Show the dashboard summary.
+- Find upcoming deadlines.
+
+## Local Development Setup
+
+### Prerequisites
+
+- Python
+- Node.js and npm
+- Git
+- A PostgreSQL database
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/PariJain05/FreelanceFlow.git
+cd FreelanceFlow
+```
+
+### 2. Set up the backend
 
 ```bash
 cd backend
 python -m venv venv
 ```
 
-Activate the virtual environment:
-
-**Windows:**
+Activate the virtual environment on Windows:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies and start the server:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Create a `.env` file in the backend folder and configure:
+
+```env
+DATABASE_URL=your_postgresql_connection_string
+```
+
+Start the backend:
+
+```bash
 python app.py
 ```
 
-Backend runs at:
+### 3. Set up the frontend
 
-`http://127.0.0.1:5000`
-
-### 2. Frontend
-
-Open a separate terminal:
+Open another terminal:
 
 ```bash
 cd frontend
@@ -80,9 +149,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
-
-### 3. MCP Server
+### 4. Set up the MCP server
 
 Open another terminal:
 
@@ -91,11 +158,22 @@ cd mcp_server
 python -m venv venv
 ```
 
-Activate and install dependencies:
+Activate the environment:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Configure the backend URL in the MCP server environment:
+
+```env
+API_URL=http://127.0.0.1:5000
 ```
 
 Start the MCP server:
@@ -104,34 +182,25 @@ Start the MCP server:
 python server.py
 ```
 
-The MCP server uses the local Flask API at `http://127.0.0.1:5000`.
+The local MCP endpoint is:
 
-## Claude Desktop Integration
+`http://localhost:8000/mcp`
 
-Add the following configuration to your Claude Desktop configuration file, replacing the paths with the actual paths on your computer:
+## Security Notes
 
-```json
-{
-  "mcpServers": {
-    "freelanceflow": {
-      "command": "FULL_PATH_TO_FREELANCEFLOW\\mcp_server\\venv\\Scripts\\python.exe",
-      "args": ["FULL_PATH_TO_FREELANCEFLOW\\mcp_server\\server.py"]
-    }
-  }
-}
-```
+- Database credentials are stored in environment variables.
+- Environment files are excluded from Git using `.gitignore`.
+- Database credentials and secrets should never be committed to GitHub.
+- The current application does not implement user authentication.
 
-Restart Claude Desktop after saving the configuration.
+## Future Enhancements
 
-## Architecture
+- User authentication and authorization.
+- Advanced project analytics.
+- Invoice generation and downloadable reports.
+- Email and payment notifications.
+- Improved role-based access control.
 
-The application has two ways to interact with its data:
+---
 
-1. **Web Interface:** Users interact with the React frontend, which communicates with the Flask REST API.
-2. **Claude Integration:** Claude Desktop connects to the MCP server, which calls the same Flask REST API to perform operations.
-
-Both interfaces use the same backend and SQLite database.
-
-## Project Goal
-
-Build a business management application that can be operated through both a traditional web interface and Claude using MCP, without embedding an AI model inside the application.
+**FreelanceFlow** – Simplifying freelancer operations through web technology and AI-assisted workflows.
