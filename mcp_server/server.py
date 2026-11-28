@@ -1,10 +1,19 @@
 
-from mcp.server.fastmcp import FastMCP
+import os
 import httpx
+from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("FreelanceFlow")
+mcp = FastMCP(
+    "FreelanceFlow",
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", "8000")),
+    stateless_http=True
+)
 
-API_URL = "http://127.0.0.1:5000"
+API_URL = os.environ.get(
+    "API_URL",
+    "http://127.0.0.1:5000"
+)
 
 
 @mcp.tool()
@@ -195,4 +204,4 @@ async def get_upcoming_deadlines():
         return response.json()
     
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    mcp.run(transport="streamable-http")
